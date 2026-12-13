@@ -1,47 +1,173 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #d1d5db;
-  --overall-color: #cbf65e;
+  --background: #050505;
+  --foreground: #e9e8e3;
+  --muted: #8a8a85;
+  --line: rgba(233, 232, 227, 0.12);
+  --accent: #cbf65e;
+  /* kept for older components */
+  --overall-color: var(--accent);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
   --font-sans: var(--font-outfit);
-  --font-mono: var(--font-outfit);
+  --font-display: var(--font-anton);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
   margin: 0;
-  padding: 0;
   font-weight: 300;
-  letter-spacing: 0.05em;
-  word-spacing: 0.1em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #050505;
 }
 
 * {
   box-sizing: border-box;
 }
 
-/* Tech and Interest Item Styles */
-.tech-item {
-  @apply bg-transparent border border-gray-600 rounded-full px-3 py-2 flex items-center space-x-2 hover:border-[var(--overall-color)] hover:bg-zinc-900 transition-all duration-300 cursor-pointer;
+/* ---------- custom cursor ---------- */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
 }
 
-.tech-item span {
-  @apply text-sm text-gray-300 font-medium whitespace-nowrap;
+/* ---------- film grain ---------- */
+.grain {
+  position: fixed;
+  inset: -200%;
+  width: 400%;
+  height: 400%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
 }
 
-.interest-item {
-  @apply bg-black border border-gray-600 rounded-lg p-4 flex flex-col items-center justify-center space-y-3 text-center hover:border-[var(--overall-color)] hover:bg-zinc-950 transition-all duration-300 cursor-pointer;
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 3%); }
+  40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-3%, 7%); }
+  80% { transform: translate(6%, 2%); }
+  100% { transform: translate(-2%, -4%); }
 }
 
-.interest-item span {
-  @apply text-sm text-gray-300 font-medium;
+/* ---------- text roll (hover) ---------- */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.roll > span {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.55s var(--ease-out-expo);
+  transition-delay: calc(var(--i) * 18ms);
+  white-space: pre;
+}
+.roll > span::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--accent);
+}
+.roll-host:hover .roll > span,
+.roll:hover > span {
+  transform: translateY(-100%);
 }
 
+/* ---------- marquee ---------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--speed, 40s) linear infinite;
+}
+.marquee.reverse {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(233, 232, 227, 0.55);
+}
+
+/* ---------- live pulse ---------- */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse 1.8s var(--ease-out-expo) infinite;
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* ---------- form fields ---------- */
+.field {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.field:focus-within::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .marquee,
+  .pulse-dot::after {
+    animation: none;
+  }
+}
+
+.nav-blend .roll > span::after {
+  color: #fff;
+  font-style: italic;
+}

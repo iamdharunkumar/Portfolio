@@ -1,385 +1,156 @@
 "use client";
 
-import SharedLayout from "@/components/shared-layout";
-import { 
-  ArrowDownToLineIcon, 
-  Briefcase, 
-  GraduationCap, 
-  Code, 
-  Trophy, 
-  MapPin, 
-  Calendar,
-  ExternalLink,
-  Star,
-  Award,
-  Users,
-  Target,
-  Zap,
-  Database,
-  Globe,
-  Smartphone,
-  Shield,
-  GitBranch
-} from "lucide-react";
-import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import { achievements, education, experience, profile, projects, stackGroups } from "@/lib/content";
+import { Magnetic, Reveal, SplitReveal } from "@/components/site/motion";
+import Footer from "@/components/site/footer";
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-8 border-t border-line py-16 md:grid-cols-[260px_1fr] md:py-20">
+      <h2 className="font-mono text-xs uppercase tracking-[0.25em] text-muted md:sticky md:top-28 md:self-start">{label}</h2>
+      <div>{children}</div>
+    </section>
+  );
+}
 
 export default function ResumePage() {
-  const [currentDateTime, setCurrentDateTime] = useState("");
-
-  useEffect(() => {
-    const updateDateTime = () => {
-      const now = new Date();
-      const options = {
-        weekday: 'short' as const,
-        month: 'short' as const,
-        day: '2-digit' as const,
-        year: 'numeric' as const,
-        hour: '2-digit' as const,
-        minute: '2-digit' as const,
-        second: '2-digit' as const,
-        hour12: true as const
-      };
-      
-      const formattedDate = now.toLocaleDateString('en-US', options);
-      const timezone = 'GMT+5.5';
-      setCurrentDateTime(`${formattedDate} (${timezone})`);
-    };
-
-    updateDateTime();
-    const interval = setInterval(updateDateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const [open, setOpen] = useState(0);
 
   return (
-    <SharedLayout currentPage="resume">
-      <div className="sm:px-8 md:px-16">
-        <div className="flex flex-col justify-center min-h-[calc(100vh-200px)] mt-10">
-          <div className="space-y-16">
-            
-            {/* Header Section */}
-            <div className="space-y-4">
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-400 text-sm tracking-widest">RESUME</span>
-                <div className="h-px bg-[var(--overall-color)] w-1/6"></div>
-              </div>
-              <h2 className="text-3xl font-bold text-gray-300">MY RESUME</h2>
-              <p className="text-gray-400 text-lg max-w-2xl">
-                Passionate Software Development Engineer with expertise in full-stack development, 
-                SaaS products, and innovative solutions.
-              </p>
-            </div>
-
-            {/* Contact & Download Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-[var(--overall-color)]" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-300 mb-2">Location</h3>
-                    <p className="text-gray-400">Tiruchengode, Tamil Nadu, India</p>
-                    <p className="text-gray-400 text-sm mt-1">{currentDateTime}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                    <ArrowDownToLineIcon className="w-6 h-6 text-[var(--overall-color)]" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-gray-300 mb-2">Download Resume</h3>
-                    <a 
-                      href="/Dharun-Resume.pdf" 
-                      download="Dharun-Resume.pdf"
-                      className="inline-flex items-center space-x-2 text-[var(--overall-color)] hover:text-opacity-80 transition-colors"
-                    >
-                      <span>Download PDF</span>
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Experience Section */}
-            <div className="space-y-8">
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-400 text-sm tracking-widest">EXPERIENCE</span>
-                <div className="h-px bg-[var(--overall-color)] w-1/6"></div>
-              </div>
-              <h2 className="text-3xl font-bold text-gray-300">PROFESSIONAL EXPERIENCE</h2>
-              
-              {/* Timeline Container */}
-              <div className="relative">
-                {/* Vertical Timeline Line */}
-                <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-[var(--overall-color)] opacity-30"></div>
-                
-                <div className="space-y-12">
-                  {/* Botify Experience */}
-                  <div className="relative flex items-start">
-                    {/* Timeline Node */}
-                    <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-[var(--overall-color)] rounded-full flex items-center justify-center">
-                      <Briefcase className="w-6 h-6 text-black" />
-                    </div>
-                    
-                    {/* Content */}
-                    <div className="ml-8 flex-1">
-                      <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                        <div className="mb-4">
-                          <h3 className="text-xl font-semibold text-gray-300">Software Development Engineer I</h3>
-                          <p className="text-[var(--overall-color)] font-medium">Botify</p>
-                          <div className="flex items-center space-x-4 mt-2 text-sm text-gray-400">
-                            <div className="flex items-center space-x-1">
-                              <MapPin className="w-4 h-4" />
-                              <span>Salem</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <Calendar className="w-4 h-4" />
-                              <span>June 2025 - Present</span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="space-y-3">
-                          <div className="flex items-start space-x-3">
-                            <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                            <p className="text-gray-400">
-                              Engineered a SaaS product using Next.js, Hono.js, PostgreSQL (Drizzle ORM), and Stripe/Razorpay for subscription workflows, improving system scalability.
-                            </p>
-                          </div>
-                          <div className="flex items-start space-x-3">
-                            <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                            <p className="text-gray-400">
-                              Implemented authentication and RESTful API endpoints using Hono.js and PostgreSQL.
-                            </p>
-                          </div>
-                          <div className="flex items-start space-x-3">
-                            <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                            <p className="text-gray-400">
-                              Delivered full system architecture from design to production, including modelled database schema, integrated payment flows, and ensured maintainability.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Creation Technology Experience */}
-                  <div className="relative flex items-start">
-                    {/* Timeline Node */}
-                    <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center border-2 border-[var(--overall-color)]">
-                      <Briefcase className="w-6 h-6 text-[var(--overall-color)]" />
-                    </div>
-                    
-                    {/* Content */}
-                    <div className="ml-8 flex-1">
-                      <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                        <div className="mb-4">
-                          <h3 className="text-xl font-semibold text-gray-300">Salesforce Associate</h3>
-                          <p className="text-[var(--overall-color)] font-medium">Creation Technology</p>
-                          <div className="flex items-center space-x-4 mt-2 text-sm text-gray-400">
-                            <div className="flex items-center space-x-1">
-                              <MapPin className="w-4 h-4" />
-                              <span>Salem</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <Calendar className="w-4 h-4" />
-                              <span>Jan 2025 - May 2025</span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="space-y-3">
-                          <div className="flex items-start space-x-3">
-                            <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                            <p className="text-gray-400">
-                              Customized Salesforce CRM and automated workflows using Flows, Apex, and Lightning components.
-                            </p>
-                          </div>
-                          <div className="flex items-start space-x-3">
-                            <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                            <p className="text-gray-400">
-                              Handled admin tasks such as user setup, object configurations, validation rules, and reports.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Projects Section */}
-            <div className="space-y-8">
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-400 text-sm tracking-widest">PROJECTS</span>
-                <div className="h-px bg-[var(--overall-color)] w-1/6"></div>
-              </div>
-              <h2 className="text-3xl font-bold text-gray-300">NOTABLE PROJECTS</h2>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Pothole Detection System */}
-                <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                  <div className="flex items-start space-x-4 mb-4">
-                    <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Target className="w-6 h-6 text-[var(--overall-color)]" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-300">Pothole Detection System</h3>
-                      <p className="text-[var(--overall-color)] font-medium">AI-Powered Road Safety</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-400">
-                        Developed a real-time hazard detection system using YOLOv7 and Roboflow, boosting detection accuracy by <span className="text-[var(--overall-color)]">65%</span>.
-                      </p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-400">
-                        Automated image processing with Node.js and Jimp, reducing manual work by <span className="text-[var(--overall-color)]">70%</span>.
-                      </p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-400">
-                        Built a React.js dashboard for managing pothole reports, improving issue response time by <span className="text-[var(--overall-color)]">40%</span>.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Job Portal */}
-                <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                  <div className="flex items-start space-x-4 mb-4">
-                    <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Globe className="w-6 h-6 text-[var(--overall-color)]" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-300">Job Portal</h3>
-                      <p className="text-[var(--overall-color)] font-medium">Full-Stack Platform</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-400">
-                        Built a scalable platform using React.js, Tailwind CSS, and Supabase, improving job match efficiency by <span className="text-[var(--overall-color)]">50%</span>.
-                      </p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-400">
-                        Reduced onboarding time by <span className="text-[var(--overall-color)]">70%</span> with Clerk-based role management.
-                      </p>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-[var(--overall-color)] rounded-full mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-400">
-                        Designed a responsive, user-friendly interface using Shadcn UI, increasing user satisfaction by <span className="text-[var(--overall-color)]">60%</span>.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-       
-
-            {/* Education Section */}
-            <div className="space-y-8">
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-400 text-sm tracking-widest">EDUCATION</span>
-                <div className="h-px bg-[var(--overall-color)] w-1/6"></div>
-              </div>
-              <h2 className="text-3xl font-bold text-gray-300">EDUCATION</h2>
-              
-              <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                    <GraduationCap className="w-6 h-6 text-[var(--overall-color)]" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-gray-300">Bachelor of Technology in Information Technology</h3>
-                    <p className="text-[var(--overall-color)] font-medium">Sona College of Technology, Salem</p>
-                    <div className="flex items-center space-x-4 mt-2 text-sm text-gray-400">
-                      <div className="flex items-center space-x-1">
-                        <Calendar className="w-4 h-4" />
-                        <span>2021 - 2025</span>
-                      </div>
-                      <div className="flex items-center space-x-1">
-                        <Star className="w-4 h-4" />
-                        <span>Overall GPA: 7.7/10</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Achievements Section */}
-            <div className="space-y-8">
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-400 text-sm tracking-widest">ACHIEVEMENTS</span>
-                <div className="h-px bg-[var(--overall-color)] w-1/6"></div>
-              </div>
-              <h2 className="text-3xl font-bold text-gray-300">ACHIEVEMENTS & RECOGNITION</h2>
-              
-              <div className="space-y-6">
-                <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Trophy className="w-6 h-6 text-[var(--overall-color)]" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-300">Coding Excellence</h3>
-                      <p className="text-gray-400 mt-2">
-                        Practiced and solved <span className="text-[var(--overall-color)] font-semibold">500+ problems</span> across various coding platforms, 
-                        demonstrating strong problem-solving skills and algorithmic thinking.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Shield className="w-6 h-6 text-[var(--overall-color)]" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-300">Security Innovation</h3>
-                      <p className="text-gray-400 mt-2">
-                        Recognized for developing a <span className="text-[var(--overall-color)] font-semibold">QR-based OTP authentication system</span> during PALS Analysis, 
-                        enhancing security protocols and mitigating man-in-the-middle attacks.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-black backdrop-blur-sm border border-gray-700 rounded-xl p-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Users className="w-6 h-6 text-[var(--overall-color)]" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-300">Smart India Hackathon</h3>
-                      <p className="text-gray-400 mt-2">
-                        Participated in <span className="text-[var(--overall-color)] font-semibold">Smart India Hackathon (SIH)</span>, where an Automatic Drug Dispenser was developed 
-                        for doctors to send prescriptions via email and users to collect medicines by scanning a QR code.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+    <>
+      <div className="px-5 pt-36 md:px-10 md:pt-44">
+        <div className="flex flex-col justify-between gap-10 pb-20 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted">( Résumé — updated Dec 2026 )</p>
+            <h1 className="mt-6 font-display text-[19vw] uppercase leading-[0.82] md:text-[12vw]">
+              <SplitReveal text="The short" />
+              <br />
+              <SplitReveal text="version" className="text-accent" delay={0.2} />
+            </h1>
           </div>
+          <Magnetic strength={0.4}>
+            <a
+              href={profile.resume}
+              download="Dharun-Resume.pdf"
+              data-cursor="PDF"
+              className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-line px-8 py-5 font-mono text-xs uppercase tracking-[0.25em]"
+            >
+              <span className="absolute inset-0 -translate-x-full bg-accent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
+              <span className="relative transition-colors duration-500 group-hover:text-black">Download PDF ↓</span>
+            </a>
+          </Magnetic>
         </div>
+
+        <Row label="Experience">
+          <div>
+            {experience.map((job, i) => {
+              const isOpen = open === i;
+              return (
+                <div key={job.company} className="border-b border-line">
+                  <button
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    data-cursor={isOpen ? "Close" : "Open"}
+                    className="group flex w-full items-center justify-between gap-6 py-7 text-left"
+                  >
+                    <div>
+                      <p className="font-display text-4xl uppercase leading-none transition-colors group-hover:text-accent md:text-6xl">
+                        {job.company}
+                      </p>
+                      <p className="mt-3 text-foreground/70">
+                        {job.role} · <span className="text-muted">{job.location}</span>
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-6">
+                      <span className="hidden font-mono text-xs uppercase tracking-[0.2em] text-muted md:block">{job.period}</span>
+                      <motion.span
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                        className="text-3xl font-extralight text-accent"
+                      >
+                        +
+                      </motion.span>
+                    </div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-10">
+                          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted md:hidden">{job.period}</p>
+                          <ul className="mt-4 space-y-3 text-foreground/80">
+                            {job.points.map((p) => (
+                              <li key={p} className="flex gap-3">
+                                <span className="mt-2.5 h-px w-4 shrink-0 bg-accent" />
+                                {p}
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{job.stack.join(" · ")}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </Row>
+
+        <Row label="Projects">
+          <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
+            {projects.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.06} className="bg-background p-6 md:p-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{p.kind}</p>
+                <p className="mt-4 font-display text-3xl uppercase">{p.name}</p>
+                <p className="mt-3 text-foreground/65">{p.blurb}</p>
+                <p className="mt-5 text-foreground">{p.metric}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Row>
+
+        <Row label="Skills">
+          <div className="space-y-6">
+            {stackGroups.map((g) => (
+              <Reveal key={g.title} className="flex flex-col gap-2 md:flex-row md:gap-10">
+                <p className="w-40 shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-muted">{g.title}</p>
+                <p className="text-lg text-foreground/85">{g.items.join(", ")}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Row>
+
+        <Row label="Education">
+          <Reveal>
+            <p className="font-display text-4xl uppercase md:text-5xl">{education.degree}</p>
+            <p className="mt-3 text-foreground/70">{education.school}</p>
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+              {education.period} · GPA {education.gpa}
+            </p>
+          </Reveal>
+        </Row>
+
+        <Row label="Achievements">
+          <ul className="space-y-6">
+            {achievements.map((a) => (
+              <Reveal key={a.title}>
+                <li>
+                  <p className="text-xl">{a.title}</p>
+                  <p className="mt-1 text-foreground/60">{a.text}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </Row>
       </div>
-    </SharedLayout>
+      <Footer />
+    </>
   );
 }
